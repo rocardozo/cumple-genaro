@@ -1,0 +1,4 @@
+# Archivos originales sin optimizar (los optimizados viven en assets/)
+fotos/
+gif_genaro.mp4
+.DS_Store

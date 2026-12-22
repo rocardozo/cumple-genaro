@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>¡Genaro cumple 4 años! — Invitación Héroes en Pijamas</title>
+  <meta name="description" content="¡Te invito a festejar mis 4 años! Martes 19 de Enero de 2027 de 19:00 a 22:00 hs en Salón Punto Diversión, Salta." />
+  <meta name="theme-color" content="#07102a" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/img/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/img/favicon.png" />
+
+  <!-- Open Graph / WhatsApp Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://rocardozo.github.io/cumple-genaro/" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="og:title" content="⚡ ¡Genaro cumple 4 años! — ¡Estás invitado!" />
+  <meta property="og:description" content="¡Es hora de ser un héroe! Te espero el 19/01/2027 de 19:00 a 22:00 hs en Punto Diversión, Salta." />
+  <meta property="og:image" content="https://rocardozo.github.io/cumple-genaro/assets/img/og-genaro.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="⚡ ¡Genaro cumple 4 años!" />
+  <meta name="twitter:description" content="19/01/2027 • 19:00 a 22:00 hs • Salón Punto Diversión, Salta." />
+  <meta name="twitter:image" content="https://rocardozo.github.io/cumple-genaro/assets/img/og-genaro.jpg" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Animated Starfield & Confetti Canvases -->
+  <canvas id="stars-canvas" aria-hidden="true"></canvas>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Night Sky Moon & City Skyline Backdrop -->
+  <div class="night-backdrop" aria-hidden="true">
+    <div class="moon"></div>
+    <svg class="skyline" viewBox="0 0 1440 260" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="bldgGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#0b1a44" />
+          <stop offset="100%" stop-color="#050b1f" />
+        </linearGradient>
+      </defs>
+      <!-- Back layer -->
+      <path d="M0,260 L0,160 L75,160 L75,110 L145,110 L145,170 L215,170 L215,90 L300,90 L300,155 L370,155 L370,125 L455,125 L455,175 L540,175 L540,80 L635,80 L635,145 L720,145 L720,100 L820,100 L820,165 L905,165 L905,75 L1005,75 L1005,150 L1090,150 L1090,115 L1185,115 L1185,170 L1275,170 L1275,95 L1365,95 L1365,155 L1440,155 L1440,260 Z" fill="#091538" opacity="0.8" />
+      <!-- Front layer -->
+      <path d="M0,260 L0,185 L95,185 L95,135 L180,135 L180,195 L260,195 L260,120 L355,120 L355,180 L445,180 L445,145 L530,145 L530,200 L620,200 L620,115 L725,115 L725,185 L815,185 L815,140 L910,140 L910,195 L995,195 L995,125 L1095,125 L1095,180 L1190,180 L1190,140 L1295,140 L1295,190 L1375,190 L1375,130 L1440,130 L1440,260 Z" fill="url(#bldgGrad)" />
+      <!-- Hero-colored glowing windows -->
+      <g class="skyline-windows">
+        <rect x="115" y="152" width="12" height="14" rx="2" fill="#00d4ff" class="win-blink" />
+        <rect x="142" y="152" width="12" height="14" rx="2" fill="#ffd43b" />
+        <rect x="115" y="178" width="12" height="14" rx="2" fill="#ffd43b" />
+        <rect x="282" y="138" width="14" height="16" rx="2" fill="#ff335c" class="win-blink-2" />
+        <rect x="312" y="138" width="14" height="16" rx="2" fill="#00d4ff" />
+        <rect x="282" y="168" width="14" height="16" rx="2" fill="#2be676" />
+        <rect x="312" y="168" width="14" height="16" rx="2" fill="#ffd43b" class="win-blink" />
+        <rect x="468" y="164" width="12" height="14" rx="2" fill="#2be676" class="win-blink-2" />
+        <rect x="494" y="164" width="12" height="14" rx="2" fill="#00d4ff" />
+        <rect x="645" y="134" width="14" height="16" rx="2" fill="#00d4ff" class="win-blink" />
+        <rect x="678" y="134" width="14" height="16" rx="2" fill="#ffd43b" />
+        <rect x="645" y="164" width="14" height="16" rx="2" fill="#ff335c" />
+        <rect x="678" y="164" width="14" height="16" rx="2" fill="#2be676" class="win-blink-2" />
+        <rect x="838" y="158" width="12" height="14" rx="2" fill="#ffd43b" />
+        <rect x="866" y="158" width="12" height="14" rx="2" fill="#ff335c" class="win-blink" />
+        <rect x="1020" y="144" width="14" height="16" rx="2" fill="#2be676" />
+        <rect x="1052" y="144" width="14" height="16" rx="2" fill="#00d4ff" class="win-blink-2" />
+        <rect x="1215" y="158" width="12" height="14" rx="2" fill="#ff335c" />
+        <rect x="1245" y="158" width="12" height="14" rx="2" fill="#ffd43b" class="win-blink" />
+        <rect x="1395" y="148" width="14" height="16" rx="2" fill="#00d4ff" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- ============================================
+       SPLASH SCREEN (PANTALLA DE BIENVENIDA)
+       ============================================ -->
+  <div id="splash" class="splash" role="dialog" aria-modal="true" aria-label="Invitación de Genaro">
+    <div class="splash-card">
+      <div class="hero-tri-bar" aria-hidden="true">
+        <span class="bar-cat"></span>
+        <span class="bar-owl"></span>
+        <span class="bar-gek"></span>
+      </div>
+
+      <span class="mission-pill">⚡ ¡MISIÓN SECRETA!</span>
+
+      <div class="splash-avatar-wrap">
+        <div class="splash-ring"></div>
+        <img src="assets/img/genaro-catboy-poster.jpg" alt="Genaro disfrazado de Catboy" class="splash-avatar" />
+        <span class="splash-age-badge">4</span>
+      </div>
+
+      <p id="guest-greeting" class="splash-sub">Recibiste una invitación especial de</p>
+      <h1 class="splash-name">Genaro</h1>
+      <p class="splash-tagline">¡Es hora de ser un héroe y festejar mis 4 años!</p>
+
+      <button id="open-invite-btn" class="btn-hero-open" type="button">
+        <svg class="btn-bolt-svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M13 2L4 14h7l-1 8 10-12h-7l0-8z"/>
+        </svg>
+        <span>Abrir Invitación</span>
+      </button>
+      <p class="splash-hint">Tocá para activar la magia y la música 🎵</p>
+    </div>
+  </div>
+
+  <!-- ============================================
+       MAIN INVITATION CONTENT
+       ============================================ -->
+  <main id="invite-main" class="invite-main" aria-hidden="true">
+
+    <!-- HERO SECTION -->
+    <section class="hero-section reveal">
+      <!-- Three Hero Emblems (Catboy Blue, Owlette Red, Gekko Green) -->
+      <div class="hero-emblems" aria-hidden="true">
+        <div class="emblem emblem-cat" title="Catboy">
+          <svg viewBox="0 0 48 48" fill="none">
+            <path d="M10 18 L15 7 L21 15 L27 15 L33 7 L38 18 C40 27 34 38 24 39 C14 38 8 27 10 18 Z" stroke="currentColor" stroke-width="3" fill="rgba(0,212,255,0.18)" stroke-linejoin="round"/>
+            <path d="M25 18 L20 26 H25 L23 34 L30 24 H25 Z" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="emblem emblem-owl" title="Ululette">
+          <svg viewBox="0 0 48 48" fill="none">
+            <path d="M24 9 L28 19 L39 19 L30 26 L33 37 L24 30 L15 37 L18 26 L9 19 L20 19 Z" stroke="currentColor" stroke-width="2.8" fill="rgba(255,51,92,0.18)" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="emblem emblem-gek" title="Gecko">
+          <svg viewBox="0 0 48 48" fill="none">
+            <path d="M24 8 L38 14 V25 C38 33 31 38 24 41 C17 38 10 33 10 25 V14 Z" stroke="currentColor" stroke-width="2.8" fill="rgba(43,230,118,0.18)" stroke-linejoin="round"/>
+            <circle cx="24" cy="24" r="5" fill="currentColor"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="hero-kicker">¡MISIÓN CUMPLEAÑOS!</div>
+      <h1 class="hero-name">GENARO</h1>
+      <div class="hero-age-pill">
+        <span>🎂 ¡Cumple <strong>4 años</strong>! ⚡</span>
+      </div>
+
+      <!-- Animated Catboy Transformation Video Card -->
+      <div class="video-portal" id="video-portal" title="¡Tocá para lanzar chispas!">
+        <div class="portal-glow"></div>
+        <div class="portal-frame">
+          <video
+            id="catboy-video"
+            src="assets/video/genaro-catboy.mp4"
+            poster="assets/img/genaro-catboy-poster.jpg"
+            autoplay
+            loop
+            muted
+            playsinline
+            preload="auto"
+          ></video>
+          <div class="portal-badge">⚡ Súper Genaro</div>
+        </div>
+      </div>
+
+      <p class="hero-message">
+        ¡A la noche para salvar el día... y a festejar! <br />
+        Te espero con muchos juegos, risas y diversión en mi cumple de <strong>4 años</strong>.
+      </p>
+    </section>
+
+    <!-- COUNTDOWN SECTION -->
+    <section class="glass-card countdown-section reveal">
+      <div class="section-header">
+        <span class="section-icon">⏳</span>
+        <h2>¿Cuánto falta para la misión?</h2>
+      </div>
+
+      <div id="countdown-grid" class="countdown-grid" aria-live="polite">
+        <div class="cd-box cd-cat">
+          <span id="cd-days" class="cd-num">00</span>
+          <span class="cd-label">Días</span>
+        </div>
+        <div class="cd-box cd-owl">
+          <span id="cd-hours" class="cd-num">00</span>
+          <span class="cd-label">Horas</span>
+        </div>
+        <div class="cd-box cd-gek">
+          <span id="cd-mins" class="cd-num">00</span>
+          <span class="cd-label">Min</span>
+        </div>
+        <div class="cd-box cd-gold">
+          <span id="cd-secs" class="cd-num">00</span>
+          <span class="cd-label">Seg</span>
+        </div>
+      </div>
+
+      <div id="countdown-done" class="countdown-done hidden">
+        🎉 ¡HOY ES EL GRAN DÍA! ¡A FESTEJAR! 🎉
+      </div>
+    </section>
+
+    <!-- EVENT DETAILS & LOCATION SECTION -->
+    <section class="glass-card details-section reveal">
+      <div class="section-header">
+        <span class="section-icon">📍</span>
+        <h2>Coordenadas de la Fiesta</h2>
+      </div>
+
+      <div class="info-list">
+        <div class="info-item">
+          <div class="info-badge badge-cat">📅</div>
+          <div class="info-text">
+            <span class="info-label">Fecha</span>
+            <strong class="info-value">Martes 19 de Enero de 2027</strong>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-badge badge-owl">🕖</div>
+          <div class="info-text">
+            <span class="info-label">Horario</span>
+            <strong class="info-value">De 19:00 a 22:00 hs</strong>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-badge badge-gek">🎈</div>
+          <div class="info-text">
+            <span class="info-label">Salón</span>
+            <strong class="info-value">Punto Diversión Salta</strong>
+            <span class="info-sub">Marcelo T. de Alvear 427, A4400 Salta</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Embedded Map -->
+      <div class="map-wrap">
+        <iframe
+          title="Ubicación Salón Punto Diversión Salta"
+          src="https://www.google.com/maps?q=PELOTERO+Punto+Diversion,+Marcelo+T.+de+Alvear+427,+A4400+Salta&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="action-grid">
+        <a
+          class="btn-action btn-map"
+          href="https://maps.google.com/?q=PELOTERO%20Punto%20Diversion,%20Marcelo%20T.%20de%20Alvear%20427,%20A4400%20Salta"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>🗺️</span>
+          <span>Cómo llegar</span>
+        </a>
+
+        <a
+          class="btn-action btn-gcal"
+          href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Cumple%20de%204%20a%C3%B1os%20de%20Genaro%20%F0%9F%8E%82&dates=20270119T190000/20270119T220000&ctz=America/Argentina/Salta&details=%C2%A1Festejamos%20los%204%20a%C3%B1os%20de%20Genaro!%20Tem%C3%A1tica%20H%C3%A9roes%20en%20Pijamas.&location=Sal%C3%B3n%20Punto%20Diversi%C3%B3n,%20Marcelo%20T.%20de%20Alvear%20427,%20A4400%20Salta"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>📆</span>
+          <span>Google Calendar</span>
+        </a>
+
+        <button id="download-ics-btn" class="btn-action btn-ics" type="button">
+          <span>📲</span>
+          <span>Agendar (iPhone / .ics)</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- PHOTO GALLERY SECTION -->
+    <section class="glass-card gallery-section reveal">
+      <div class="section-header">
+        <span class="section-icon">📸</span>
+        <h2>¡Mirá cómo crecí hasta los 4!</h2>
+      </div>
+      <p class="section-sub">Deslizá o tocá una foto para verla en grande</p>
+
+      <div class="carousel-wrapper">
+        <button class="carousel-nav prev" id="gal-prev" type="button" aria-label="Foto anterior">‹</button>
+
+        <div class="carousel-track" id="carousel-track">
+          <figure class="polaroid" data-index="0">
+            <img src="assets/img/galeria/01-bebe.jpg" alt="Genaro bebé" loading="lazy" />
+            <figcaption>Mis primeros meses 💙</figcaption>
+          </figure>
+          <figure class="polaroid" data-index="1">
+            <img src="assets/img/galeria/02-peque.jpg" alt="Genaro chiquito" loading="lazy" />
+            <figcaption>¡Siempre curioso! ⭐</figcaption>
+          </figure>
+          <figure class="polaroid" data-index="2">
+            <img src="assets/img/galeria/03-tobogan.jpg" alt="Genaro en el tobogán" loading="lazy" />
+            <figcaption>¡Al tobogán! 🛝</figcaption>
+          </figure>
+          <figure class="polaroid" data-index="3">
+            <img src="assets/img/galeria/04-elegante.jpg" alt="Genaro elegante" loading="lazy" />
+            <figcaption>Súper elegante ✨</figcaption>
+          </figure>
+          <figure class="polaroid" data-index="4">
+            <img src="assets/img/galeria/05-pijama.jpg" alt="Genaro en pijama" loading="lazy" />
+            <figcaption>¡Modo pijama activado! 🐾</figcaption>
+          </figure>
+          <figure class="polaroid" data-index="5">
+            <img src="assets/img/galeria/06-juegos.jpg" alt="Genaro jugando en la plaza" loading="lazy" />
+            <figcaption>A puro juego ⚡</figcaption>
+          </figure>
+          <figure class="polaroid" data-index="6">
+            <img src="assets/img/galeria/07-aventuras.jpg" alt="Genaro de aventuras" loading="lazy" />
+            <figcaption>¡Listo para los 4! 🚀</figcaption>
+          </figure>
+        </div>
+
+        <button class="carousel-nav next" id="gal-next" type="button" aria-label="Foto siguiente">›</button>
+      </div>
+
+      <div class="carousel-dots" id="carousel-dots" aria-hidden="true"></div>
+    </section>
+
+    <!-- RSVP SECTION -->
+    <section class="glass-card rsvp-section reveal" id="rsvp">
+      <div class="section-header">
+        <span class="section-icon">💬</span>
+        <h2>¡Confirmá tu asistencia!</h2>
+      </div>
+      <p class="section-sub">
+        Confirmar tu asistencia es muy importante para preparar todo. ¡Muchas gracias!
+      </p>
+
+      <form id="rsvp-form" class="rsvp-form" novalidate>
+        <div class="form-group">
+          <label for="rsvp-name">Nombre y apellido</label>
+          <input
+            type="text"
+            id="rsvp-name"
+            name="name"
+            placeholder="Ej: Mateo González / Familia Pérez"
+            autocomplete="name"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="rsvp-note">Mensaje opcional (opcional)</label>
+          <input
+            type="text"
+            id="rsvp-note"
+            name="note"
+            placeholder="Ej: ¡Ahí estaremos con muchas ganas!"
+          />
+        </div>
+
+        <button type="submit" class="btn-whatsapp">
+          <svg class="wa-icon" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+            <path d="M16.01 3C8.84 3 3 8.83 3 16c0 2.29.6 4.53 1.74 6.5L3 29l6.68-1.75A12.95 12.95 0 0 0 16.01 29C23.17 29 29 23.17 29 16S23.17 3 16.01 3zm0 23.62c-2.06 0-4.08-.56-5.84-1.61l-.42-.25-3.96 1.04 1.06-3.86-.27-.43a10.6 10.6 0 0 1-1.63-5.51c0-5.87 4.78-10.64 10.65-10.64 2.84 0 5.51 1.11 7.52 3.12a10.57 10.57 0 0 1 3.12 7.52c0 5.87-4.78 10.62-10.23 10.62zm5.84-7.95c-.32-.16-1.9-.94-2.19-1.05-.29-.11-.51-.16-.72.16-.21.32-.83 1.05-1.02 1.26-.19.21-.37.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.6-1.91-1.79-2.23-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.72-1.74-.99-2.38-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.1-1.12 2.68 0 1.58 1.15 3.11 1.31 3.32.16.21 2.26 3.46 5.48 4.85.77.33 1.36.53 1.83.68.77.24 1.47.21 2.02.13.62-.09 1.9-.78 2.17-1.53.27-.75.27-1.39.19-1.53-.08-.14-.29-.21-.61-.37z"/>
+          </svg>
+          <span>Confirmar por WhatsApp</span>
+        </button>
+      </form>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="invite-footer reveal">
+      <div class="hero-tri-bar small" aria-hidden="true">
+        <span class="bar-cat"></span>
+        <span class="bar-owl"></span>
+        <span class="bar-gek"></span>
+      </div>
+      <p class="footer-main">¡Te espero para festejar juntos! 🎉</p>
+      <p class="footer-sub">Genaro • 4 Años • Salta</p>
+    </footer>
+  </main>
+
+  <!-- LIGHTBOX MODAL FOR GALLERY -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Foto ampliada">
+    <button id="lb-close" class="lb-close" type="button" aria-label="Cerrar">✕</button>
+    <button id="lb-prev" class="lb-arrow lb-prev" type="button" aria-label="Anterior">‹</button>
+    <figure class="lb-figure">
+      <img id="lb-img" src="" alt="" />
+      <figcaption id="lb-cap"></figcaption>
+    </figure>
+    <button id="lb-next" class="lb-arrow lb-next" type="button" aria-label="Siguiente">›</button>
+  </div>
+
+  <!-- FLOATING ACTION BUTTONS -->
+  <div class="floating-controls" id="floating-controls" aria-hidden="true">
+    <button id="confetti-btn" class="fab fab-confetti" type="button" title="¡Lanzar confeti!" aria-label="Lanzar confeti">
+      🎉
+    </button>
+    <button id="music-btn" class="fab fab-music" type="button" title="Activar o pausar música" aria-label="Música">
+      <span class="music-icon" id="music-icon">🎵</span>
+      <span class="eq-bars" aria-hidden="true">
+        <i></i><i></i><i></i>
+      </span>
+    </button>
+  </div>
+
+  <!-- Background Audio (colocá tu archivo en assets/audio/heroes-en-pijamas.mp3) -->
+  <audio id="bg-audio" loop preload="none">
+    <source src="assets/audio/heroes-en-pijamas.mp3" type="audio/mpeg" />
+  </audio>
+
+  <script src="app.js"></script>
+</body>
+</html>
